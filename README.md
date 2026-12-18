@@ -128,23 +128,5 @@ If pytest is not installed:
 python -m pip install pytest
 ```
 
-## Updating the repository
 
-After making changes:
 
-``` bash
-git add .
-git commit -m "Describe your changes"
-git push
-```
-
-## Future Improvements
-
--   Add a project demonstration video.
--   Document the exact supported gesture-to-action mappings.
--   Expand automated tests and setup documentation.
-
-## License
-
-No license has been specified yet. Add a `LICENSE` file if you intend to
-publish explicit reuse permissions.
