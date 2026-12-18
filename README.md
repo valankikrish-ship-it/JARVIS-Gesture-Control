@@ -1,62 +1,150 @@
-# JARVIS - Gesture-Controlled Computer
+# JARVIS Gesture Control
 
-Control a Windows PC with hand gestures using only the laptop webcam.
+A Python-based, real-time hand gesture control system that uses a webcam
+and computer vision to interact with the desktop. The project uses
+OpenCV and MediaPipe hand-landmark detection, with separate modules for
+gesture recognition and computer control.
 
-Built with Python 3.14, MediaPipe (Tasks API), OpenCV, PyAutoGUI, Tkinter and Pillow.
+## Features
 
-Requires Windows and a webcam. Clone the repository, then open the folder in a terminal.
+-   Real-time webcam input.
+-   Hand landmark detection using the MediaPipe Hand Landmarker task
+    model.
+-   Separate modules for hand tracking, gesture detection, and computer
+    control.
+-   Mouse-control and keyboard-control modules.
+-   Pause/resume control module.
+-   Configurable settings in `config.py`.
+-   Optional dashboard module.
+-   Windows launcher script.
+-   Gesture-related tests.
 
-## Setup (PowerShell, inside the project folder)
+## Project Structure
 
-    py -3.14 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install -r requirements.txt
-    Invoke-WebRequest -Uri "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" -OutFile "hand_landmarker.task"
+``` text
+JARVIS-Gesture-Control/
+├── dashboard/
+│   └── dashboard.py
+├── modules/
+│   ├── engine.py
+│   ├── gesture_detection.py
+│   ├── hand_tracking.py
+│   ├── keyboard_control.py
+│   ├── mouse_control.py
+│   └── pause_control.py
+├── tests/
+│   └── test_gestures.py
+├── .gitignore
+├── README.md
+├── ARCHITECTURE.md
+├── Start_JARVIS.bat
+├── camera_test.py
+├── check_setup.py
+├── check_speed.py
+├── config.py
+├── hand_landmarker.task
+├── main.py
+└── requirements.txt
+```
 
-## Run
+## Requirements
 
-    python main.py
+-   Python compatible with the dependencies in `requirements.txt`.
+-   A working webcam.
+-   The included `hand_landmarker.task` model file.
 
-Press START, then ENABLE CONTROL (or M). Control is off at start.
+## Setup
 
-## Gestures
+### 1. Clone the repository
 
-| Gesture | Action |
-|---|---|
-| Index finger up | Move cursor |
-| One thumb-index pinch | Double-click (after a short wait) |
-| Two pinches | Single click |
-| Index + middle up | Scroll; farther from the line is faster |
-| Index + middle + ring up, move sideways | Right: next tab. Left: previous tab |
-| Fist (hold) | Pause |
-| Open palm (hold) | Resume |
+``` bash
+git clone https://github.com/valankikrish-ship-it/JARVIS-Gesture-Control.git
+cd JARVIS-Gesture-Control
+```
 
-## Keys and safety
+### 2. Create and activate a virtual environment
 
-- M: control on/off (dashboard selected)
-- + / -: sensitivity (dashboard selected)
-- ESC: stop, from any window
-- Push the physical mouse into a screen corner during control: emergency stop
+Windows PowerShell:
 
-## Performance
+``` powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-The camera uses the MSMF backend. On the development laptop, FPS rose from about 17 (DSHOW) to 31-32.
+If you use Command Prompt:
 
-## Limitations
+``` bat
+.venv\Scripts\activate.bat
+```
 
-Results depend on lighting. One hand only. Windows only.
+### 3. Install dependencies
+
+``` bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Check the setup
+
+``` bash
+python check_setup.py
+```
+
+### 5. Run the application
+
+``` bash
+python main.py
+```
+
+On Windows, you can also double-click `Start_JARVIS.bat`.
+
+## Configuration
+
+Review `config.py` to adjust the project's configurable values. After
+changing settings, run the application and test the behavior.
+
+## Troubleshooting
+
+-   **Camera does not open:** Close other applications using the webcam
+    and check the camera index/configuration.
+-   **Model file error:** Confirm `hand_landmarker.task` exists in the
+    project root and that the configured model path points to it.
+-   **Missing package:** Activate the virtual environment and run
+    `pip install -r requirements.txt`.
+-   **Unexpected behavior:** Run `camera_test.py`, `check_setup.py`, or
+    `check_speed.py` and inspect the terminal output.
 
 ## Tests
 
-    python -m unittest discover -s tests -v
+Run the tests with:
 
-The tests use fake hand landmarks. They do not use the camera or move the mouse.
+``` bash
+python -m pytest
+```
 
-## Structure
+If pytest is not installed:
 
-    main.py                 starts the dashboard
-    config.py               all tunable values
-    dashboard/dashboard.py  window, camera loop, buttons
-    modules/                tracking, gestures, mouse, keyboard, pause, engine
-    tests/                  gesture logic tests
-    check_speed.py          measures camera and detection time
+``` bash
+python -m pip install pytest
+```
+
+## Updating the repository
+
+After making changes:
+
+``` bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+## Future Improvements
+
+-   Add a project demonstration video.
+-   Document the exact supported gesture-to-action mappings.
+-   Expand automated tests and setup documentation.
+
+## License
+
+No license has been specified yet. Add a `LICENSE` file if you intend to
+publish explicit reuse permissions.
